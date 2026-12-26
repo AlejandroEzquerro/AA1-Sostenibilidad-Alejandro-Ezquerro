@@ -1,0 +1,31 @@
+ARCHIVOS DEL FRONTEND (carpeta src/public/):
+- index.html      -> Estructura HTML5 sencilla (enlaces relativos: ./css/styles.css y ./js/main.js).
+- css/styles.css  -> Estilos CSS3 propios. Sin frameworks ni librerías externas (NO Bootstrap, NO React, NO Vue).
+- js/main.js      -> Lógica en Vanilla JS usando fetch() con async/await.
+
+DATOS DE LA BIBLIOTECA (API REST):
+- Libros (/api/v1/libros): titulo, autor, available (true/false)
+- Socios (/api/v1/usuarios): nombre, email (único)
+- Prestamos (/api/v1/prestamos): libro_id, usuario_id, returned (true/false)
+
+REGLAS BÁSICAS DE LA INTERFAZ:
+1. Formularios (crear y editar):
+   - Usar el mismo formulario para crear (POST) y para editar (PUT /:id).
+   - Al editar, rellenar los campos con los datos actuales y mostrar un botón "Cancelar".
+   - En prestamos, añadir un botón "Devolver" (PUT /:id con returned: true).
+2. Tablas:
+   - Usar <table>, <thead> y <tbody> con columnas claras.
+   - Mostrar el estado de forma visual (Disponible/Prestado y Pendiente/Devuelto).
+   - Si no hay datos, mostrar un mensaje en la tabla (ej: "No hay registros").
+3. Confirmación al borrar:
+   - Antes de hacer DELETE, preguntar con confirm() si está seguro de eliminar.
+   - Si pulsa Cancelar, no se borra nada.
+4. Mensajes de éxito y error:
+   - Mostrar un aviso visible cuando algo sale bien (ej: "Libro guardado").
+   - Mostrar el error si algo falla: campos vacíos (400), no existe (404), email repetido o libro ya prestado (409).
+5. Validación de formularios:
+   - Comprobar en JS que los campos obligatorios no estén vacíos (.trim()) antes de enviar.
+   - No borrar lo que escribió el usuario si hay un error.
+6. Reutilización y seguridad:
+   - Crear una función auxiliar para las llamadas fetch() y otra para mostrar mensajes.
+   - Usar siempre textContent (no innerHTML con datos del usuario) para evitar problemas de seguridad.

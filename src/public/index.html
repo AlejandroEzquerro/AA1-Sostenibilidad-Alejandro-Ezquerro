@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Biblioteca</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>Sistema de Gestión de Biblioteca</h1>
+      <p>Catálogo de libros, socios y préstamos</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="alert-box" class="alert hidden" role="alert"></div>
+
+    <!-- Sección Libros -->
+    <section class="card" aria-labelledby="heading-libros">
+      <h2 id="heading-libros">Libros</h2>
+      <form id="form-libro" class="crud-form" novalidate>
+        <input type="hidden" id="libro-id">
+        <div class="form-group">
+          <label for="libro-titulo">Título</label>
+          <input type="text" id="libro-titulo" placeholder="Ej. Clean Code" required>
+        </div>
+        <div class="form-group">
+          <label for="libro-autor">Autor</label>
+          <input type="text" id="libro-autor" placeholder="Ej. Robert C. Martin" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="btn-libro-submit" class="btn btn-primary">Guardar Libro</button>
+          <button type="button" id="btn-libro-cancel" class="btn btn-secondary hidden">Cancelar</button>
+        </div>
+      </form>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Título</th>
+              <th>Autor</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-libros">
+            <tr><td colspan="5" class="empty-msg">Cargando libros...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Sección Socios -->
+    <section class="card" aria-labelledby="heading-usuarios">
+      <h2 id="heading-usuarios">Socios</h2>
+      <form id="form-usuario" class="crud-form" novalidate>
+        <input type="hidden" id="usuario-id">
+        <div class="form-group">
+          <label for="usuario-nombre">Nombre</label>
+          <input type="text" id="usuario-nombre" placeholder="Ej. Ana López" required>
+        </div>
+        <div class="form-group">
+          <label for="usuario-email">Email</label>
+          <input type="email" id="usuario-email" placeholder="Ej. ana@example.com" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="btn-usuario-submit" class="btn btn-primary">Guardar Socio</button>
+          <button type="button" id="btn-usuario-cancel" class="btn btn-secondary hidden">Cancelar</button>
+        </div>
+      </form>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Email</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-usuarios">
+            <tr><td colspan="4" class="empty-msg">Cargando socios...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Sección Préstamos -->
+    <section class="card" aria-labelledby="heading-prestamos">
+      <h2 id="heading-prestamos">Préstamos</h2>
+      <form id="form-prestamo" class="crud-form" novalidate>
+        <div class="form-group">
+          <label for="prestamo-libro">Libro</label>
+          <select id="prestamo-libro" required>
+            <option value="">Selecciona un libro...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="prestamo-usuario">Socio</label>
+          <select id="prestamo-usuario" required>
+            <option value="">Selecciona un socio...</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="btn-prestamo-submit" class="btn btn-primary">Registrar Préstamo</button>
+        </div>
+      </form>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Libro</th>
+              <th>Socio</th>
+              <th>Estado</th>
+              <th>Fecha</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-prestamos">
+            <tr><td colspan="6" class="empty-msg">Cargando préstamos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
